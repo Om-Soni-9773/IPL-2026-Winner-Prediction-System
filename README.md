@@ -1,105 +1,83 @@
-# IPL 2026 Winner Prediction
+# 🏏 IPL 2026 Winner Prediction System
 
-A complete machine learning pipeline to predict IPL 2026 outcomes using real ball-by-ball IPL data.
+## Project Overview
+The IPL 2026 Winner Prediction System is a Machine Learning project designed to analyze historical Indian Premier League (IPL) data and predict possible tournament outcomes.
 
-The project supports two prediction modes:
-- Tournament winner probabilities (all 10 teams)
-- Match-by-match fixture predictions for the full 2026 schedule
+The project uses historical IPL ball-by-ball data from 2008–2025 to identify team performance patterns, engineer important features, train multiple machine learning models, and estimate winning probabilities for IPL 2026 teams.
 
-## Latest Prediction Snapshot
+It also supports match-by-match predictions based on the 2026 tournament schedule.
 
-### Tournament Winner Ranking (2026)
+## Key Features
+- Historical IPL Data Analysis (2008–2025).
+- Data Cleaning and Preprocessing.
+- Feature Engineering for Team Performance.
+- Team Strength and Venue-Based Analysis.
+- Multiple Machine Learning Models.
+- IPL 2026 Tournament Winner Probability Prediction.
+- Match-by-Match Prediction System.
+- Model Performance Comparison.
+- Data Visualization and Prediction Reports.
 
-| Rank | Team | Win Probability |
-|------|------|-----------------|
-| 1 | Royal Challengers Bengaluru | 11.43% |
-| 2 | Kolkata Knight Riders | 10.68% |
-| 3 | Rajasthan Royals | 10.66% |
-| 4 | Chennai Super Kings | 10.49% |
-| 5 | Delhi Capitals | 10.41% |
-| 6 | Mumbai Indians | 9.73% |
-| 7 | Lucknow Super Giants | 9.59% |
-| 8 | Sunrisers Hyderabad | 9.54% |
-| 9 | Gujarat Titans | 9.50% |
-| 10 | Punjab Kings | 7.97% |
+## Technologies Used
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- Random Forest
+- XGBoost
+- LightGBM
+- Extra Trees
+- Neural Networks
+- Matplotlib
+- Seaborn
+- SQLite
+- SHAP
+- Optuna
 
-Source: `outputs/results/prediction_2026.json`
-
-### Fixture-level Summary (2026 Schedule)
-
-Predicted league-stage wins from `outputs/results/ipl_2026_match_predictions.csv`:
-- MI: 11
-- DC: 11
-- LSG: 10
-- GT: 9
-- PBKS: 9
-- SRH: 7
-- CSK: 5
-- RCB: 3
-- RR: 3
-- KKR: 2
-
-## Model Performance
-
-| Model | CV Accuracy | Test Accuracy | Test AUC |
-|------|-------------|---------------|----------|
-| Random Forest | 0.6350 | 0.6711 | 0.6995 |
-| XGBoost | 0.6311 | 0.6534 | 0.7111 |
-| LightGBM | 0.6477 | 0.6600 | 0.7138 |
-| Neural Network | 0.6080 | 0.6049 | 0.6141 |
-| ExtraTrees | 0.6444 | 0.6512 | 0.7083 |
-| Ensemble | - | 0.6490 | 0.7054 |
-
-Source: `outputs/results/model_results.json`
-
-## Data
-
-Primary training source:
-- `IPL.csv` (real IPL ball-by-ball data, 2008-2025)
-
-Generated pipeline artifacts:
-- `data/raw/matches.csv`
-- `data/raw/player_stats.csv`
-- `data/raw/teams.json`
-- `data/processed/matches_processed.csv`
-- `data/processed/features.csv`
-- `data/db/ipl.db`
-
-2026 fixture input:
-- `ipl-2026-UTC.csv`
+## Machine Learning Models
+The project uses multiple algorithms:
+1. Random Forest
+2. XGBoost
+3. LightGBM
+4. Extra Trees
+5. Neural Network
+6. Ensemble Model
 
 ## Project Structure
+- `main.py` – Main project execution.
+- `config.py` – Project configuration.
+- `IPL.csv` – Historical IPL dataset.
+- `ipl-2026-UTC.csv` – IPL 2026 fixture dataset.
+- `src/data/` – Data collection and preprocessing.
+- `src/features/` – Feature engineering.
+- `src/models/` – Machine learning models.
+- `src/prediction/` – Prediction and visualization modules.
+- `notebooks/` – IPL prediction analysis notebook.
+- `tests/` – Project testing files.
 
-```
-IPL-Winner-Prediction-2026/
-├── config.py
-├── main.py
-├── IPL.csv
-├── ipl-2026-UTC.csv
-├── data/
-│   ├── raw/
-│   ├── processed/
-│   └── db/
-├── src/
-│   ├── data/
-│   ├── features/
-│   ├── models/
-│   └── prediction/
-├── outputs/
-│   ├── models/
-│   └── results/
-├── notebooks/
-├── tests/
-└── requirements.txt
+## Installation
+
+Clone the repository:
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_LINK
 ```
 
-## Setup
+Install the required libraries:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Run Pipeline
+## Run the Project
+
+Run the complete pipeline:
+
+```bash
+python main.py --mode all
+```
+
+You can also execute individual steps:
 
 ```bash
 python main.py --mode setup
@@ -108,32 +86,11 @@ python main.py --mode predict
 python main.py --mode visualize
 ```
 
-Or run all in one command:
+## Project Objective
+The main objective is to apply Machine Learning, Data Analysis, and Predictive Modeling techniques to cricket statistics and historical IPL performances to generate data-driven predictions for IPL 2026.
 
-```bash
-python main.py --mode all
-```
-
-## Generate Match-by-Match Predictions (2026 schedule)
-
-Input file must exist at `ipl-2026-UTC.csv`.
-
-Output file:
-- `outputs/results/ipl_2026_match_predictions.csv`
-
-## Tests
-
-```bash
-python -m pytest tests -v
-```
-
-## Output Visualizations
-
-Generated in `outputs/results/`:
-- `win_probability.png`
-- `model_comparison.png`
-- `historical_win_rates.png`
+## Disclaimer
+Predictions are based on historical data and trained machine learning models. Actual tournament results may differ.
 
 ## License
-
-MIT
+MIT License
